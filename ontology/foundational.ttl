@@ -1,0 +1,346 @@
+@prefix uritemplate: <https://hiltonroscoe.com/ns/gufo/uritemplate#> .
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<https://hiltonroscoe.com/ns/gufo/uritemplate#> a owl:Ontology ;
+    owl:imports <http://purl.org/nemo/gufo#> ,
+                <https://hiltonroscoe.com/ns/gufo/markup#> ,
+                <https://hiltonroscoe.com/ns/gufo/uri#> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dc:title "gUFO-URI Template spine"@en ;
+    rdfs:comment """
+        Phase 1 spine for RFC 6570, March 2012, a Proposed Standard.
+        No erratum is in force. The tracked copy is references/rfc6570.txt.
+        The spine imports http://purl.org/nemo/gufo#,
+        https://hiltonroscoe.com/ns/gufo/markup#, and
+        https://hiltonroscoe.com/ns/gufo/uri#.
+        The first two imports are not reference-table rows.
+        Publication, formal language, constraint, violation, amends, and alignsWith
+        stay in https://hiltonroscoe.com/ns/gufo/markup#.
+        This module does not declare alignsWith. Alignment is ontology/alignment.ttl.
+        Citation records whose editions differ are ontology/references.ttl.
+        That module imports https://hiltonroscoe.com/ns/gufo/citation#.
+        This spine does not. The ontology license is CC BY 4.0.
+        Definitions are original wording. uritemplate:specQuote stays unused.
+
+        Reference rows, before the axioms. The modeled edition of
+        https://hiltonroscoe.com/ns/gufo/uri# is RFC 3986, STD 66, January 2005.
+
+        RFC 3986, STD 66, January 2005. The cited edition is that document.
+        T5. Import https://hiltonroscoe.com/ns/gufo/uri# and use uri:URI.
+        This module does not declare a second URI class.
+        This owner axiom is false of uritemplate:UriTemplate: a URI identifies
+        one resource and matches the generic URI syntax as an identifier.
+        A template describes a range of URI references and is not parsed as a URI.
+        Not a subclass. The classes are disjoint. markup:alignsWith is in the
+        alignment module.
+        This owner axiom is false of uritemplate:UriTemplateSyntax: the URI
+        rule-set is the generic identifier grammar. The template rule-set is a
+        sequence of literals and brace-delimited expressions. Not a subclass
+        of uri:UriSyntax. The classes are disjoint. Alignment is separate.
+
+        RFC 3987, January 2005. The cited edition matches
+        https://hiltonroscoe.com/ns/gufo/iri#, which models that date.
+        T4. The template admits the wider character repertoire, and a result
+        may be mapped by that specification's conversion. This module does not
+        import that ontology and does not declare an IRI class. The template
+        is not an IRI: it does not identify one resource.
+
+        RFC 5234, STD 68, January 2008. The cited edition matches
+        https://hiltonroscoe.com/ns/gufo/abnf#. That ontology says later
+        specifications cite it and do not re-axiomatize the notation.
+        T4. The template grammar is not the ABNF metalanguage. This module
+        does not import that IRI and does not declare a rule class.
+
+        RFC 3629, STD 63, November 2003. The cited edition matches
+        https://hiltonroscoe.com/ns/gufo/utf8#. T4. Percent-encoding of
+        non-ASCII data uses that transform. This module does not import that
+        IRI and does not declare an octet class. The transform is recorded.
+
+        RFC 6365, BCP 166, September 2011. Terminology. No ontology. T4.
+        This module does not declare terminology classes. The graph's BCP 166
+        entry is this same document.
+
+        RFC 2119, BCP 14, March 1997. T2. The requirement-level module
+        https://hiltonroscoe.com/ns/gufo/markup#requirement-levels models
+        BCP 14 as clarified by RFC 8174. The strings differ. The citation
+        record carries both edition strings. This spine does not import
+        that module and does not declare keyword classes. The graph's BCP 14
+        entry is this same document.
+
+        Unicode Standard Annex #15, April 2003. T2.
+        https://hiltonroscoe.com/ns/gufo/uax15# models UAX #15 revision 58,
+        2026-08-12, Unicode 18.0.0. The citation record carries both strings.
+        This spine does not import that IRI. Normalization is recorded.
+
+        The Unicode Standard, Version 6.0.0, 2011. No ontology models that
+        edition. gufo-unicode-core has no ontology document. T4. This module
+        does not declare a character-code class.
+
+        ANSI X3.4-1986. No ontology. T4. No character-code class.
+
+        ISO/IEC 10646. The citation graph records it from the UTF-8
+        reference title. RFC 6570 states no separate dated edition. No
+        ontology is imported. T4. No character-code class.
+
+        OpenSearch, UPU S42, WADL, and WSDL are informative. They are not
+        incorporated. No individuals and no classes.
+
+        uritemplate:UriTemplateSyntax narrows markup:FormalLanguage.
+        No owner axiom is false of this class: a formal language is a
+        rule-set, and this grammar is that rule-set.
+    """@en .
+
+uritemplate:specQuote a owl:AnnotationProperty ;
+    rdfs:label "specification quotation"@en ;
+    rdfs:comment "Local fidelity annotation. Committed files contain zero triples of this property."@en .
+
+# Shared coverage vocabulary. Declared here so this module is OWL 2 DL.
+# This module does not import https://hiltonroscoe.com/ns/gufo/coverage#.
+cov:clauseNumber a owl:AnnotationProperty .
+
+skos:definition a owl:AnnotationProperty .
+dcterms:license a owl:AnnotationProperty .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+# Not a URI. Section 1.4: a template does not identify a resource and is not parsed as a URI.
+uritemplate:UriTemplate a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith uritemplate:UriTemplateSyntax , uritemplate:Expression ,
+                     uri:URI , markup:FormalLanguage , gufo:Object ;
+    rdfs:label "URI template"@en ;
+    skos:definition "A character sequence that describes a range of URI references by naming the parts that vary. It is not itself an identifier of one resource, and it is not parsed as a URI."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. This owner axiom is false of this class: a URI identifies one resource. A template describes a range. The class is not a subclass of uri:URI. It is disjoint with uri:URI. markup:alignsWith is stated in ontology/alignment.ttl. This is not a second URI class."@en ;
+    cov:clauseNumber "1.1" , "1.4" .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+# Narrowing of markup:FormalLanguage. Not a subclass of uri:UriSyntax.
+uritemplate:UriTemplateSyntax a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf markup:FormalLanguage ;
+    owl:disjointWith uri:UriSyntax , uri:URI , uritemplate:UriTemplate ;
+    rdfs:label "URI template syntax"@en ;
+    skos:definition "The Level 4 rule-set: a template is a sequence of literals and brace-delimited expressions. A different rule-set is a different individual. The publication that states the rules is an object."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. No markup axiom is false of this class. This URI axiom is false of this class: the rule-set is the generic identifier grammar. The template rule-set admits expression delimiters and is not parsed as a URI. The class is not a subclass of uri:UriSyntax. markup:alignsWith is stated in ontology/alignment.ttl. The character-level match is not axiomatized."@en ;
+    cov:clauseNumber "2" .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+# A brace-delimited part of a template. Not a nested template.
+uritemplate:Expression a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith uritemplate:UriTemplate , uritemplate:Literal , uri:URI , gufo:Object ;
+    rdfs:label "expression"@en ;
+    skos:definition "The brace-delimited part of a template: an optional operator and a list of variable specifiers. An expression is not a template, so it does not contain another expression."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Disjoint with uritemplate:UriTemplate. The property uritemplate:containsExpression has that template as its domain, so an expression is not a container of a further expression. The left-to-right choice of operator is not axiomatized."@en ;
+    cov:clauseNumber "2.2" , "3.2" .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+uritemplate:Literal a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith uritemplate:Expression , gufo:Object ;
+    rdfs:label "literal"@en ;
+    skos:definition "A character outside an expression. The template copies it into the result when the URI syntax allows it."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The code-point alternation that decides which characters are literals is not axiomatized."@en ;
+    cov:clauseNumber "2.1" .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+uritemplate:Variable a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith uritemplate:Expression , uritemplate:UriTemplate , gufo:Object ;
+    rdfs:label "variable"@en ;
+    skos:definition "A named slot in an expression. The name is case-sensitive. The slot has at most one value, and that value does not change while the template is expanded."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. uritemplate:hasValue is functional, so the value is one individual for the whole expansion. The spelling of the name, including percent-encoded triplets that are not decoded, is not axiomatized."@en ;
+    cov:clauseNumber "2.3" , "3.2.1" .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+# The one value of a variable. The syntax does not say whether it is a string, a list, or a map.
+uritemplate:VariableValue a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:disjointWith uritemplate:Variable , gufo:Object ;
+    rdfs:label "variable value"@en ;
+    skos:definition "The one value bound to a variable before expansion. The template syntax does not say whether that value is a string, a list, or an associative array."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. An empty string is a value. An absent value is not this class. Composite structure is supplied by context and is not a second class."@en ;
+    cov:clauseNumber "2.3" .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+# Closed operator set, including the five characters reserved for later extensions.
+uritemplate:ExpressionOperator a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf (
+            uritemplate:opSimple
+            uritemplate:opReserved
+            uritemplate:opFragment
+            uritemplate:opDot
+            uritemplate:opSlash
+            uritemplate:opSemicolon
+            uritemplate:opQuestion
+            uritemplate:opAmpersand
+            uritemplate:opFutureEquals
+            uritemplate:opFutureComma
+            uritemplate:opFutureExclamation
+            uritemplate:opFutureAt
+            uritemplate:opFuturePipe
+        )
+    ] ;
+    owl:disjointWith uritemplate:Expression , uritemplate:UriTemplate , gufo:Object ;
+    rdfs:label "expression operator"@en ;
+    skos:definition "One character that selects how an expression expands, or the simple expansion that uses no character. Five further characters are reserved and have no expansion."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The class is the closed set of operators. The per-operator substitution table is not axiomatized."@en ;
+    cov:clauseNumber "1.2" , "2.2" .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+uritemplate:TemplateLevel a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:oneOf ( uritemplate:level1 uritemplate:level2 uritemplate:level3 uritemplate:level4 )
+    ] ;
+    owl:disjointWith uritemplate:ExpressionOperator , gufo:Object ;
+    rdfs:label "template level"@en ;
+    skos:definition "One of the four nested subsets of the operator and modifier syntax. Level 1 is simple expansion. Each higher level adds operators or modifiers."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. uritemplate:introducedAt names the first level that includes an operator. The cumulative inclusion of lower levels is that order, not a second class."@en ;
+    cov:clauseNumber "1.2" .
+
+# Particular: abstract individual. Stereotype: gufo:AbstractIndividualType.
+uritemplate:ValueModifier a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf gufo:AbstractIndividual ;
+    owl:equivalentClass [
+        a owl:Class ;
+        owl:unionOf ( uritemplate:PrefixModifier uritemplate:ExplodeModifier )
+    ] ;
+    owl:disjointWith uritemplate:Variable , gufo:Object ;
+    rdfs:label "value modifier"@en ;
+    skos:definition "A marker on one variable specifier. It is either a prefix length or an explode marker, and not both."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. The two markers are disjoint subclasses. A variable has at most one modifier."@en ;
+    cov:clauseNumber "2.4" .
+
+uritemplate:PrefixModifier a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uritemplate:ValueModifier ;
+    owl:disjointWith uritemplate:ExplodeModifier ;
+    rdfs:label "prefix modifier"@en ;
+    skos:definition "A modifier that keeps a prefix of a string value. The length is a positive integer below 10000. It does not apply to a composite value."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. uritemplate:hasMaxLength carries the bound. Cutting the character sequence is not axiomatized."@en ;
+    cov:clauseNumber "2.4.1" .
+
+uritemplate:ExplodeModifier a owl:Class , gufo:AbstractIndividualType ;
+    rdfs:subClassOf uritemplate:ValueModifier ;
+    owl:disjointWith uritemplate:PrefixModifier ;
+    rdfs:label "explode modifier"@en ;
+    skos:definition "A modifier that expands a list or an associative array as separate members. The syntax does not say which of those two the value is."@en ;
+    rdfs:comment "Particular: abstract individual. Stereotype: gufo:AbstractIndividualType. Member-by-member substitution is not axiomatized."@en ;
+    cov:clauseNumber "2.4.2" .
+
+uritemplate:containsExpression a owl:ObjectProperty ;
+    rdfs:label "contains expression"@en ;
+    skos:definition "Relates a template to an expression delimited in it."@en ;
+    rdfs:domain uritemplate:UriTemplate ;
+    rdfs:range uritemplate:Expression ;
+    rdfs:comment "The domain is the template and the range is the expression. The expression class is disjoint with the template class, so an expression does not contain an expression."@en ;
+    cov:clauseNumber "3.2" .
+
+uritemplate:hasOperator a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has operator"@en ;
+    skos:definition "Relates an expression to its one operator. Simple expansion is the simple operator, not the absence of a value."@en ;
+    rdfs:domain uritemplate:Expression ;
+    rdfs:range uritemplate:ExpressionOperator ;
+    cov:clauseNumber "2.2" .
+
+uritemplate:hasValue a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has value"@en ;
+    skos:definition "Relates a variable to its one value. The value is fixed for the expansion."@en ;
+    rdfs:domain uritemplate:Variable ;
+    rdfs:range uritemplate:VariableValue ;
+    cov:clauseNumber "2.3" , "3.2.1" .
+
+uritemplate:hasModifier a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "has modifier"@en ;
+    skos:definition "Relates a variable specifier to its one prefix or explode modifier."@en ;
+    rdfs:domain uritemplate:Variable ;
+    rdfs:range uritemplate:ValueModifier ;
+    cov:clauseNumber "2.4" .
+
+uritemplate:introducedAt a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "introduced at"@en ;
+    skos:definition "Relates an operator to the first template level that includes it."@en ;
+    rdfs:domain uritemplate:ExpressionOperator ;
+    rdfs:range uritemplate:TemplateLevel ;
+    cov:clauseNumber "1.2" .
+
+uritemplate:hasMaxLength a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "has max length"@en ;
+    skos:definition "The maximum number of characters kept from the start of a string value. A positive integer below 10000."@en ;
+    rdfs:domain uritemplate:PrefixModifier ;
+    rdfs:range xsd:positiveInteger ;
+    rdfs:comment "The production's ceiling is a positive integer below 10000. The reasoned range is a positive integer. The character cut itself is not axiomatized."@en ;
+    cov:clauseNumber "2.4.1" .
+
+# Closed operators. Expansion behavior is recorded on the section 3 leaves.
+uritemplate:opSimple a uritemplate:ExpressionOperator ;
+    rdfs:label "simple expansion"@en ;
+    uritemplate:introducedAt uritemplate:level1 .
+uritemplate:opReserved a uritemplate:ExpressionOperator ;
+    rdfs:label "reserved expansion"@en ;
+    uritemplate:introducedAt uritemplate:level2 .
+uritemplate:opFragment a uritemplate:ExpressionOperator ;
+    rdfs:label "fragment expansion"@en ;
+    uritemplate:introducedAt uritemplate:level2 .
+uritemplate:opDot a uritemplate:ExpressionOperator ;
+    rdfs:label "label expansion"@en ;
+    uritemplate:introducedAt uritemplate:level3 .
+uritemplate:opSlash a uritemplate:ExpressionOperator ;
+    rdfs:label "path-segment expansion"@en ;
+    uritemplate:introducedAt uritemplate:level3 .
+uritemplate:opSemicolon a uritemplate:ExpressionOperator ;
+    rdfs:label "path-style parameter expansion"@en ;
+    uritemplate:introducedAt uritemplate:level3 .
+uritemplate:opQuestion a uritemplate:ExpressionOperator ;
+    rdfs:label "form-style query expansion"@en ;
+    uritemplate:introducedAt uritemplate:level3 .
+uritemplate:opAmpersand a uritemplate:ExpressionOperator ;
+    rdfs:label "query continuation"@en ;
+    uritemplate:introducedAt uritemplate:level3 .
+uritemplate:opFutureEquals a uritemplate:ExpressionOperator ;
+    rdfs:label "reserved equals"@en ;
+    uritemplate:introducedAt uritemplate:level4 .
+uritemplate:opFutureComma a uritemplate:ExpressionOperator ;
+    rdfs:label "reserved comma"@en ;
+    uritemplate:introducedAt uritemplate:level4 .
+uritemplate:opFutureExclamation a uritemplate:ExpressionOperator ;
+    rdfs:label "reserved exclamation"@en ;
+    uritemplate:introducedAt uritemplate:level4 .
+uritemplate:opFutureAt a uritemplate:ExpressionOperator ;
+    rdfs:label "reserved at"@en ;
+    uritemplate:introducedAt uritemplate:level4 .
+uritemplate:opFuturePipe a uritemplate:ExpressionOperator ;
+    rdfs:label "reserved pipe"@en ;
+    uritemplate:introducedAt uritemplate:level4 .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers (
+        uritemplate:opSimple uritemplate:opReserved uritemplate:opFragment
+        uritemplate:opDot uritemplate:opSlash uritemplate:opSemicolon
+        uritemplate:opQuestion uritemplate:opAmpersand
+        uritemplate:opFutureEquals uritemplate:opFutureComma
+        uritemplate:opFutureExclamation uritemplate:opFutureAt uritemplate:opFuturePipe
+    ) .
+
+uritemplate:level1 a uritemplate:TemplateLevel ;
+    rdfs:label "level 1"@en .
+uritemplate:level2 a uritemplate:TemplateLevel ;
+    rdfs:label "level 2"@en .
+uritemplate:level3 a uritemplate:TemplateLevel ;
+    rdfs:label "level 3"@en .
+uritemplate:level4 a uritemplate:TemplateLevel ;
+    rdfs:label "level 4"@en .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( uritemplate:level1 uritemplate:level2 uritemplate:level3 uritemplate:level4 ) .

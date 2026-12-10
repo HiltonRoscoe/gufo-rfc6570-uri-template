@@ -1,0 +1,83 @@
+@prefix uritemplate: <https://hiltonroscoe.com/ns/gufo/uritemplate#> .
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uritemplate#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uritemplate#> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-URI Template spine examples"@en ;
+    rdfs:comment """
+        Phase 1 A-box. One template, its syntax, one expression, one variable,
+        one prefix modifier, one URI from the imported class, and the cited
+        publications whose editions match or have no ontology.
+        RFC 3986 is the imported ontology, not a second publication class.
+        Edition mismatches are ontology/references.ttl. This module does not
+        import https://hiltonroscoe.com/ns/gufo/citation#.
+    """@en .
+
+uritemplate:rfc6570 a markup:NormativePublication , markup:HostSpecification ;
+    rdfs:label "RFC 6570"@en ;
+    rdfs:comment "March 2012. The host publication of the URI template syntax. The modeled edition is this same document."@en ;
+    markup:defines uritemplate:level4Syntax .
+
+uritemplate:level4Syntax a uritemplate:UriTemplateSyntax ;
+    rdfs:label "Level 4 URI template syntax"@en ;
+    rdfs:comment "The one rule-set RFC 6570 defines. An abstract individual of the template syntax, and therefore a formal language. It is not the URI rule-set."@en .
+
+uritemplate:sampleTemplate a uritemplate:UriTemplate ;
+    rdfs:label "sample template"@en ;
+    rdfs:comment "An individual of uritemplate:UriTemplate. A description of a range of URI references, not a URI."@en ;
+    uritemplate:containsExpression uritemplate:sampleExpression .
+
+uritemplate:sampleExpression a uritemplate:Expression ;
+    rdfs:label "sample expression"@en ;
+    uritemplate:hasOperator uritemplate:opQuestion .
+
+uritemplate:sampleVariable a uritemplate:Variable ;
+    rdfs:label "sample variable"@en ;
+    uritemplate:hasValue uritemplate:sampleValue ;
+    uritemplate:hasModifier uritemplate:samplePrefix .
+
+uritemplate:sampleValue a uritemplate:VariableValue ;
+    rdfs:label "sample value"@en .
+
+uritemplate:samplePrefix a uritemplate:PrefixModifier ;
+    rdfs:label "sample prefix of length 3"@en ;
+    uritemplate:hasMaxLength 3 .
+
+# Typed only as uri:URI. This module does not declare a second URI class.
+uritemplate:sampleUri a uri:URI ;
+    rdfs:label "sample URI"@en ;
+    rdfs:comment "An individual of the imported URI class. An abstract identifier. Not a template."@en .
+
+# T4. Same edition as the ontology, or no ontology. Not an import.
+uritemplate:rfc3987 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3987"@en ;
+    rdfs:comment "Cited edition: January 2005, the modeled edition of https://hiltonroscoe.com/ns/gufo/iri#. Not an import. This module does not declare an IRI class."@en .
+
+uritemplate:rfc5234 a markup:ReferencedPublication ;
+    rdfs:label "RFC 5234"@en ;
+    rdfs:comment "Cited edition: STD 68, January 2008, the modeled edition of https://hiltonroscoe.com/ns/gufo/abnf#. Citation. The template grammar is not the ABNF metalanguage. Not an import."@en .
+
+uritemplate:rfc3629 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3629"@en ;
+    rdfs:comment "Cited edition: STD 63, November 2003, the modeled edition of https://hiltonroscoe.com/ns/gufo/utf8#. Not an import. The octet transform is recorded."@en .
+
+uritemplate:rfc6365 a markup:ReferencedPublication ;
+    rdfs:label "RFC 6365"@en ;
+    rdfs:comment "Cited edition: BCP 166, September 2011. No ontology. Terminology only. The graph's BCP 166 entry is this document."@en .
+
+uritemplate:ansiX34 a markup:ReferencedPublication ;
+    rdfs:label "ANSI X3.4-1986"@en ;
+    rdfs:comment "Cited edition: 7-bit ASCII, 1986. No local text and no ontology. Citation only."@en .
+
+uritemplate:iso10646 a markup:ReferencedPublication ;
+    rdfs:label "ISO/IEC 10646"@en ;
+    rdfs:comment "The citation graph records ISO/IEC 10646 from the UTF-8 reference title. RFC 6570 states no separate dated edition. No ontology is imported. Citation only."@en .
+
+uritemplate:unicode60 a markup:ReferencedPublication ;
+    rdfs:label "Unicode 6.0.0"@en ;
+    rdfs:comment "Cited edition: The Unicode Standard, Version 6.0.0, 2011. No ontology models that edition. Citation only."@en .

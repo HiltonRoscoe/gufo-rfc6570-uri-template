@@ -1,0 +1,30 @@
+@prefix uritemplate: <https://hiltonroscoe.com/ns/gufo/uritemplate#> .
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The only module that states markup:alignsWith. It does not declare the property.
+<https://hiltonroscoe.com/ns/gufo/uritemplate#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/uritemplate#> ;
+    dc:title "gUFO-URI Template alignment"@en ;
+    rdfs:comment """
+        Alignment module. Editions match: RFC 6570 cites RFC 3986, STD 66,
+        January 2005, which is the modeled edition of
+        https://hiltonroscoe.com/ns/gufo/uri#.
+        This URI axiom is false of uritemplate:UriTemplate: a URI identifies
+        one resource and is parsed as a URI. A template describes a range of
+        URI references and is not parsed as a URI.
+        This URI axiom is false of uritemplate:UriTemplateSyntax: the rule-set
+        is the generic identifier grammar. The template rule-set is literals
+        and brace-delimited expressions.
+        Related, different identity. Not a subclass. The classes are disjoint
+        in the spine.
+        The property is https://hiltonroscoe.com/ns/gufo/markup#alignsWith,
+        declared in the markup ontology. This module does not declare it
+        and does not declare a class.
+    """@en .
+
+uritemplate:UriTemplate markup:alignsWith uri:URI .
+uritemplate:UriTemplateSyntax markup:alignsWith uri:UriSyntax .

@@ -1,0 +1,7 @@
+{
+  "title": "URI Template",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "alignment": "alignment.ttl"
+  }
+}
