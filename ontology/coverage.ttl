@@ -1,0 +1,129 @@
+@prefix uritemplate: <https://hiltonroscoe.com/ns/gufo/uritemplate#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uritemplate#coverage> a owl:Ontology ;
+    dc:title "gUFO-URI Template clause coverage"@en ;
+    rdfs:comment "One registry entry per leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+uritemplate:Coverage-1-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.1" ; cov:status "encoded" ;
+    cov:addressedBy uritemplate:UriTemplate .
+
+uritemplate:Coverage-1-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.2" ; cov:status "encoded" ;
+    cov:addressedBy uritemplate:ExpressionOperator .
+
+uritemplate:Coverage-1-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.3" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section compares earlier template mechanisms and a single-pass implementation. It states no requirement keyword and no production. Those comparisons are not a class."@en .
+
+uritemplate:Coverage-1-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.4" ; cov:status "encoded" ;
+    cov:addressedBy uritemplate:UriTemplate .
+
+uritemplate:Coverage-1-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.5" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The requirement sentence gives the RFC 2119 meanings of the keywords. ontology/references.ttl records that the cited edition is March 1997 and that https://hiltonroscoe.com/ns/gufo/markup#requirement-levels models BCP 14 as clarified by RFC 8174. The spine does not import that module. The sentence is not a class of the template language."@en .
+
+uritemplate:Coverage-1-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.6" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Expansion must read the template as Unicode code points, and non-ASCII data must be encoded as UTF-8 before disallowed octets are percent-encoded. OWL 2 DL does not state that ordered character and octet transform. https://hiltonroscoe.com/ns/gufo/utf8# models the cited UTF-8 edition and is not imported. The cited normalization annex is a different edition from https://hiltonroscoe.com/ns/gufo/uax15#."@en .
+
+uritemplate:Coverage-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2" ; cov:status "encoded" ;
+    cov:addressedBy uritemplate:UriTemplateSyntax .
+
+uritemplate:Coverage-2-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The literal production is an alternation of code points, the IRI ucschar and iprivate ranges, and percent-encoded triplets. OWL 2 DL does not state that code-point alternation. uritemplate:Literal names the copied character."@en .
+
+uritemplate:Coverage-2-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2" ; cov:status "encoded" ;
+    cov:addressedBy uritemplate:Expression .
+
+uritemplate:Coverage-2-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.3" ; cov:status "encoded" ;
+    cov:addressedBy uritemplate:Variable .
+
+uritemplate:Coverage-2-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.4" ; cov:status "encoded" ;
+    cov:addressedBy uritemplate:ValueModifier .
+
+uritemplate:Coverage-2-4-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.4.1" ; cov:status "encoded" ;
+    cov:addressedBy uritemplate:PrefixModifier .
+
+uritemplate:Coverage-2-4-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.4.2" ; cov:status "encoded" ;
+    cov:addressedBy uritemplate:ExplodeModifier .
+
+uritemplate:Coverage-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Each variable value must be formed before the left-to-right scan, and a character or expression the grammar rejects yields a partial result plus an error reported to the caller. OWL 2 DL does not state that scan or the partial result. The one static value is uritemplate:hasValue."@en .
+
+uritemplate:Coverage-3-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "A literal the URI syntax allows is copied, and any other literal is UTF-8 percent-encoded. OWL 2 DL does not state that character copy or the octet transform."@en .
+
+uritemplate:Coverage-3-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2" ; cov:status "encoded" ;
+    cov:addressedBy uritemplate:Expression .
+
+uritemplate:Coverage-3-2-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.1" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Undefined variables are skipped, a percent sign outside a reserved or fragment expansion is percent-encoded again, and the allowed-character filter depends on the operator. OWL 2 DL does not state that filter. The requirement that the value stay the same is the functional property uritemplate:hasValue."@en .
+
+uritemplate:Coverage-3-2-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.2" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Simple expansion writes the value with a comma between values and percent-encodes characters outside the unreserved set. OWL 2 DL does not state that substitution. The operator is uritemplate:opSimple."@en .
+
+uritemplate:Coverage-3-2-3 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.3" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Reserved expansion allows reserved characters to remain and still percent-encodes the rest. OWL 2 DL does not state that character filter. The operator is uritemplate:opReserved."@en .
+
+uritemplate:Coverage-3-2-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.4" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Fragment expansion prefixes a number sign and allows reserved characters. OWL 2 DL does not state that prefix or the character filter. The operator is uritemplate:opFragment."@en .
+
+uritemplate:Coverage-3-2-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.5" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Label expansion prefixes a dot and joins further values with a dot. OWL 2 DL does not state that join. The operator is uritemplate:opDot."@en .
+
+uritemplate:Coverage-3-2-6 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.6" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Path-segment expansion prefixes a slash and joins further values with a slash. OWL 2 DL does not state that join. The operator is uritemplate:opSlash."@en .
+
+uritemplate:Coverage-3-2-7 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.7" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Path-style expansion prefixes a semicolon, writes the name, and omits the equals sign when the value is empty. OWL 2 DL does not state that conditional spelling. The operator is uritemplate:opSemicolon."@en .
+
+uritemplate:Coverage-3-2-8 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.8" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Form-style query expansion prefixes a question mark, writes name equals value, and joins further pairs with an ampersand. OWL 2 DL does not state that spelling. The operator is uritemplate:opQuestion."@en .
+
+uritemplate:Coverage-3-2-9 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2.9" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "Query continuation prefixes an ampersand and then writes the same name-value pairs as form-style expansion. OWL 2 DL does not state that spelling. The operator is uritemplate:opAmpersand."@en .
+
+uritemplate:Coverage-4 a cov:ClauseCoverage ;
+    cov:clauseNumber "4" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section applies the URI security considerations and a trust condition on who supplies the template and the values. OWL 2 DL does not state that trust condition. No second security class is declared, and the URI security text stays in the URI specification."@en .
+
+uritemplate:Coverage-5 a cov:ClauseCoverage ;
+    cov:clauseNumber "5" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section names contributors. It states no language construct and no requirement keyword."@en .
+
+uritemplate:Coverage-6-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.1" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section is the bibliographic list. Each normative document is a row in the spine comment, an A-box citation, or a record in ontology/references.ttl. The list is not a class."@en .
+
+uritemplate:Coverage-6-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "6.2" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The section names OpenSearch, UPU S42, WADL, and WSDL as informative references. They are not incorporated, and no class is declared for them."@en .
+
+uritemplate:Coverage-A a cov:ClauseCoverage ;
+    cov:clauseNumber "A" ; cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The appendix is a non-normative left-to-right scan and a per-operator table of the first delimiter, the separator, the name flag, the empty-value token, and the allow-set. OWL 2 DL does not state that scan. The normative operator individuals remain in the spine."@en .

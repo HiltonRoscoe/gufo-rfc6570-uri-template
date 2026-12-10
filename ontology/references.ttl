@@ -1,0 +1,34 @@
+@prefix uritemplate: <https://hiltonroscoe.com/ns/gufo/uritemplate#> .
+@prefix cit: <https://hiltonroscoe.com/ns/gufo/citation#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# Citation records for edition mismatches. Not a reasoned spine module.
+# The spine does not owl:imports this ontology or https://hiltonroscoe.com/ns/gufo/citation#.
+<https://hiltonroscoe.com/ns/gufo/uritemplate#references> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/citation#> ,
+                <https://hiltonroscoe.com/ns/gufo/uritemplate#> ;
+    dc:title "gUFO-URI Template citation records"@en ;
+    rdfs:comment """
+        T2 records only. Bookkeeping, outside the domain T-box.
+        Same-edition citations and citations with no ontology stay in the
+        spine A-box as markup:ReferencedPublication, without these predicates.
+    """@en .
+
+uritemplate:uax15 a markup:ReferencedPublication ;
+    rdfs:label "UAX #15"@en ;
+    rdfs:comment "Cited from RFC 6570 as the normalization annex of April 2003. The ontology that models a later revision is not imported."@en ;
+    cit:citedEdition "Unicode Standard Annex #15, April 2003" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/uax15#> .
+
+<https://hiltonroscoe.com/ns/gufo/uax15#> cit:modeledEdition "UAX #15 revision 58, 2026-08-12, Unicode 18.0.0" .
+
+uritemplate:rfc2119 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2119"@en ;
+    rdfs:comment "Cited as BCP 14, RFC 2119, March 1997. The requirement-level module adds the RFC 8174 clarification, so the spine does not import it. The graph's BCP 14 entry is this document."@en ;
+    cit:citedEdition "RFC 2119, March 1997" ;
+    cit:modeledBy <https://hiltonroscoe.com/ns/gufo/markup#requirement-levels> .
+
+<https://hiltonroscoe.com/ns/gufo/markup#requirement-levels> cit:modeledEdition "BCP 14 (RFC 2119 as clarified by RFC 8174)" .

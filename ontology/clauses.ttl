@@ -1,0 +1,159 @@
+@prefix uritemplate: <https://hiltonroscoe.com/ns/gufo/uritemplate#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/uritemplate#clauses> a owl:Ontology ;
+    dc:title "gUFO-URI Template clause manifest"@en ;
+    rdfs:comment "Every leaf of RFC 6570. Section 1 and section 6 have no normative opening, so they are not leaves. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+uritemplate:Clause-1-1 a cov:Clause ;
+    cov:clauseNumber "1.1" ; cov:clauseTitle "Overview"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "1.1 Overview"@en .
+
+uritemplate:Clause-1-2 a cov:Clause ;
+    cov:clauseNumber "1.2" ; cov:clauseTitle "Levels and Expression Types"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "1.2 Levels and Expression Types"@en .
+
+uritemplate:Clause-1-3 a cov:Clause ;
+    cov:clauseNumber "1.3" ; cov:clauseTitle "Design Considerations"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "1.3 Design Considerations"@en .
+
+uritemplate:Clause-1-4 a cov:Clause ;
+    cov:clauseNumber "1.4" ; cov:clauseTitle "Limitations"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "1.4 Limitations"@en .
+
+uritemplate:Clause-1-5 a cov:Clause ;
+    cov:clauseNumber "1.5" ; cov:clauseTitle "Notational Conventions"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "1.5 Notational Conventions"@en .
+
+uritemplate:Clause-1-6 a cov:Clause ;
+    cov:clauseNumber "1.6" ; cov:clauseTitle "Character Encoding and Unicode Normalization"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "1.6 Character Encoding and Unicode Normalization"@en .
+
+uritemplate:Clause-2 a cov:Clause ;
+    cov:clauseNumber "2" ; cov:clauseTitle "Syntax"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "2 Syntax"@en .
+
+uritemplate:Clause-2-1 a cov:Clause ;
+    cov:clauseNumber "2.1" ; cov:clauseTitle "Literals"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "2.1 Literals"@en .
+
+uritemplate:Clause-2-2 a cov:Clause ;
+    cov:clauseNumber "2.2" ; cov:clauseTitle "Expressions"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "2.2 Expressions"@en .
+
+uritemplate:Clause-2-3 a cov:Clause ;
+    cov:clauseNumber "2.3" ; cov:clauseTitle "Variables"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "2.3 Variables"@en .
+
+uritemplate:Clause-2-4 a cov:Clause ;
+    cov:clauseNumber "2.4" ; cov:clauseTitle "Value Modifiers"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "2.4 Value Modifiers"@en .
+
+uritemplate:Clause-2-4-1 a cov:Clause ;
+    cov:clauseNumber "2.4.1" ; cov:clauseTitle "Prefix Values"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "2.4.1 Prefix Values"@en .
+
+uritemplate:Clause-2-4-2 a cov:Clause ;
+    cov:clauseNumber "2.4.2" ; cov:clauseTitle "Composite Values"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "2.4.2 Composite Values"@en .
+
+uritemplate:Clause-3 a cov:Clause ;
+    cov:clauseNumber "3" ; cov:clauseTitle "Expansion"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3 Expansion"@en .
+
+uritemplate:Clause-3-1 a cov:Clause ;
+    cov:clauseNumber "3.1" ; cov:clauseTitle "Literal Expansion"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.1 Literal Expansion"@en .
+
+uritemplate:Clause-3-2 a cov:Clause ;
+    cov:clauseNumber "3.2" ; cov:clauseTitle "Expression Expansion"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.2 Expression Expansion"@en .
+
+uritemplate:Clause-3-2-1 a cov:Clause ;
+    cov:clauseNumber "3.2.1" ; cov:clauseTitle "Variable Expansion"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.2.1 Variable Expansion"@en .
+
+uritemplate:Clause-3-2-2 a cov:Clause ;
+    cov:clauseNumber "3.2.2" ; cov:clauseTitle "Simple String Expansion: {var}"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.2.2 Simple String Expansion: {var}"@en .
+
+uritemplate:Clause-3-2-3 a cov:Clause ;
+    cov:clauseNumber "3.2.3" ; cov:clauseTitle "Reserved Expansion: {+var}"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.2.3 Reserved Expansion: {+var}"@en .
+
+uritemplate:Clause-3-2-4 a cov:Clause ;
+    cov:clauseNumber "3.2.4" ; cov:clauseTitle "Fragment Expansion: {#var}"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.2.4 Fragment Expansion: {#var}"@en .
+
+uritemplate:Clause-3-2-5 a cov:Clause ;
+    cov:clauseNumber "3.2.5" ; cov:clauseTitle "Label Expansion with Dot-Prefix: {.var}"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.2.5 Label Expansion with Dot-Prefix: {.var}"@en .
+
+uritemplate:Clause-3-2-6 a cov:Clause ;
+    cov:clauseNumber "3.2.6" ; cov:clauseTitle "Path Segment Expansion: {/var}"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.2.6 Path Segment Expansion: {/var}"@en .
+
+uritemplate:Clause-3-2-7 a cov:Clause ;
+    cov:clauseNumber "3.2.7" ; cov:clauseTitle "Path-Style Parameter Expansion: {;var}"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.2.7 Path-Style Parameter Expansion: {;var}"@en .
+
+uritemplate:Clause-3-2-8 a cov:Clause ;
+    cov:clauseNumber "3.2.8" ; cov:clauseTitle "Form-Style Query Expansion: {?var}"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.2.8 Form-Style Query Expansion: {?var}"@en .
+
+uritemplate:Clause-3-2-9 a cov:Clause ;
+    cov:clauseNumber "3.2.9" ; cov:clauseTitle "Form-Style Query Continuation: {&var}"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.2.9 Form-Style Query Continuation: {&var}"@en .
+
+uritemplate:Clause-4 a cov:Clause ;
+    cov:clauseNumber "4" ; cov:clauseTitle "Security Considerations"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "4 Security Considerations"@en .
+
+uritemplate:Clause-5 a cov:Clause ;
+    cov:clauseNumber "5" ; cov:clauseTitle "Acknowledgments"@en ;
+    cov:isNormative false ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "5 Acknowledgments"@en .
+
+uritemplate:Clause-6-1 a cov:Clause ;
+    cov:clauseNumber "6.1" ; cov:clauseTitle "Normative References"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "6.1 Normative References"@en .
+
+uritemplate:Clause-6-2 a cov:Clause ;
+    cov:clauseNumber "6.2" ; cov:clauseTitle "Informative References"@en ;
+    cov:isNormative false ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "6.2 Informative References"@en .
+
+uritemplate:Clause-A a cov:Clause ;
+    cov:clauseNumber "A" ; cov:clauseTitle "Implementation Hints"@en ;
+    cov:isNormative false ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "A Implementation Hints"@en .

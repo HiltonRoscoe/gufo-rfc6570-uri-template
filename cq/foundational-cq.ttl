@@ -1,0 +1,174 @@
+@prefix uritemplate: <https://hiltonroscoe.com/ns/gufo/uritemplate#> .
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/uritemplate#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-URI Template Phase 1 competency questions"@en ;
+    rdfs:comment "The spine imports gUFO, markup, and the URI ontology. A template is an abstract individual and not a URI. The grammar is a formal language and not the URI grammar. A sample prefix length is three characters."@en .
+
+uritemplate:cq-imports-gufo a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/uritemplate#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+uritemplate:cq-imports-markup a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/uritemplate#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+uritemplate:cq-imports-uri a cq:Question ;
+    cq:id "imports-uri" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/uritemplate#> owl:imports <https://hiltonroscoe.com/ns/gufo/uri#> }
+        """ .
+
+uritemplate:cq-template-is-abstract a cq:Question ;
+    cq:id "template-is-abstract-individual" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uritemplate: <https://hiltonroscoe.com/ns/gufo/uritemplate#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { uritemplate:sampleTemplate a gufo:AbstractIndividual }
+        """ .
+
+uritemplate:cq-grammar-is-formal-language a cq:Question ;
+    cq:id "grammar-is-formal-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uritemplate: <https://hiltonroscoe.com/ns/gufo/uritemplate#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { uritemplate:level4Syntax a markup:FormalLanguage }
+        """ .
+
+uritemplate:cq-template-aligns a cq:Question ;
+    cq:id "template-aligns-with-uri" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uritemplate: <https://hiltonroscoe.com/ns/gufo/uritemplate#>
+        PREFIX uri: <https://hiltonroscoe.com/ns/gufo/uri#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { uritemplate:UriTemplate markup:alignsWith uri:URI }
+        """ .
+
+uritemplate:cq-grammar-aligns a cq:Question ;
+    cq:id "grammar-aligns-with-uri-syntax" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uritemplate: <https://hiltonroscoe.com/ns/gufo/uritemplate#>
+        PREFIX uri: <https://hiltonroscoe.com/ns/gufo/uri#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { uritemplate:UriTemplateSyntax markup:alignsWith uri:UriSyntax }
+        """ .
+
+uritemplate:cq-sample-uri a cq:Question ;
+    cq:id "sample-uri-uses-imported-class" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uritemplate: <https://hiltonroscoe.com/ns/gufo/uritemplate#>
+        PREFIX uri: <https://hiltonroscoe.com/ns/gufo/uri#>
+        ASK { uritemplate:sampleUri a uri:URI }
+        """ .
+
+uritemplate:cq-fragment-level a cq:Question ;
+    cq:id "fragment-introduced-at-level-2" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uritemplate: <https://hiltonroscoe.com/ns/gufo/uritemplate#>
+        ASK { uritemplate:opFragment uritemplate:introducedAt uritemplate:level2 }
+        """ .
+
+uritemplate:cq-prefix-length a cq:Question ;
+    cq:id "prefix-length-three" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX uritemplate: <https://hiltonroscoe.com/ns/gufo/uritemplate#>
+        ASK { uritemplate:samplePrefix uritemplate:hasMaxLength 3 }
+        """ .
+
+uritemplate:cq-template-disjoint-uri a cq:Question ;
+    cq:id "template-disjoint-from-uri" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uritemplate:UriTemplate ;
+    cq:right uri:URI .
+
+uritemplate:cq-syntax-disjoint a cq:Question ;
+    cq:id "syntax-disjoint-from-uri-syntax" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uritemplate:UriTemplateSyntax ;
+    cq:right uri:UriSyntax .
+
+uritemplate:cq-expression-disjoint-template a cq:Question ;
+    cq:id "expression-disjoint-from-template" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left uritemplate:Expression ;
+    cq:right uritemplate:UriTemplate .
+
+uritemplate:cq-template-is-not-a-uri a cq:Question ;
+    cq:id "template-is-not-a-uri" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix uritemplate: <https://hiltonroscoe.com/ns/gufo/uritemplate#> .
+        @prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+        uritemplate:uriProbe a uritemplate:UriTemplate , uri:URI .
+        """ .
+
+uritemplate:cq-syntax-is-not-uri-grammar a cq:Question ;
+    cq:id "syntax-is-not-a-uri-grammar" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix uritemplate: <https://hiltonroscoe.com/ns/gufo/uritemplate#> .
+        @prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        uritemplate:UriTemplateSyntax rdfs:subClassOf uri:UriSyntax .
+        uritemplate:syntaxProbe a uritemplate:UriTemplateSyntax .
+        """ .
+
+uritemplate:cq-template-is-not-an-object a cq:Question ;
+    cq:id "template-is-not-an-object" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix uritemplate: <https://hiltonroscoe.com/ns/gufo/uritemplate#> .
+        @prefix gufo: <http://purl.org/nemo/gufo#> .
+        uritemplate:objectProbe a uritemplate:UriTemplate , gufo:Object .
+        """ .
